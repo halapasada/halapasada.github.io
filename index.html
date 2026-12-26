@@ -138,6 +138,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .kc dl{display:grid;gap:2px}.kc dt{font-size:15px}.kc dd{font-weight:700;font-size:18px;margin-bottom:6px}.how2{font-size:16px}
 .stp{list-style:decimal;padding-left:22px;display:grid;gap:5px}.stp b{font-weight:700}
 @media (max-height:520px) and (orientation:landscape){.kc{width:min(560px,100%);padding:14px 16px;gap:8px}#kin,#kout{height:62px}#title .bt{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;bottom:calc(var(--sb) + 38px)}#title #load{flex:0 0 auto}#title #kt{flex:none}}
+/* the reminder at the start: his cartoon stands behind the speech box */
+#story .gm{display:none}#story.gr .gm{display:block;position:absolute;z-index:1;left:50%;bottom:calc(9vh + var(--sb) + 112px);height:min(56vh,118vw);aspect-ratio:500/696;translate:-50% 0;overflow:hidden;opacity:0}#story.gr .gm.in{opacity:1;animation:up .35s}
+#story .gm img{display:block;height:100%;width:200%;max-width:none;animation:wv 1.1s steps(1) infinite}@keyframes wv{50%{transform:translateX(-50%)}}
+#story.gr .bg{filter:brightness(.72)}#story.gr .box{max-width:520px}#story.gr .ak{font-size:clamp(25px,3.4vh + .5vw,36px)}#story.gr .en{color:var(--ink);font-size:20px;line-height:1.25}
+@media (max-height:520px) and (orientation:landscape){#story.gr .gm{left:max(4vw,var(--sl));translate:0;bottom:7vh;height:84vh}#story.gr .box{left:calc(max(4vw,var(--sl)) + 62vh);right:max(4vw,var(--sr));margin:0;bottom:22vh}}
+@media (prefers-reduced-motion:reduce){#story .gm img{animation:none}}
 </style>
 </head>
 <body data-s="title">
@@ -147,7 +153,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <p class="by">Developed by Antoniño F. Tolentino</p>
 </section>
 <section id="film" class="scr" hidden><video playsinline muted preload="none" src="img/opening.mp4"></video><div class="logo" hidden><h1><span>Hala</span><span>Pasada!</span></h1></div><button class="skip">Skip</button></section>
-<section id="story" class="scr" hidden><div class="bg"></div><div class="box"><span class="who"></span><p class="ak"></p><p class="en"></p><div class="ft"><span>Tap to continue</span><span class="n"></span></div></div></section>
+<section id="story" class="scr" hidden><div class="bg"></div><div class="gm" aria-hidden="true"></div><div class="box"><span class="who"></span><p class="ak"></p><p class="en"></p><div class="ft"><span>Tap to continue</span><span class="n"></span></div></div></section>
 <div id="kp" hidden></div>
 <section id="wait" class="scr" hidden><p>Starting the engine</p></section>
 <header id="bar" hidden><div class="who"><b></b><small></small></div><span class="st"><svg viewBox="0 0 24 24"><path d="M12 1.800l3.100 6.500 7.100.900-5.200 4.900 1.300 7L12 17.700 5.700 21.100l1.300-7L1.800 9.200l7.100-.9z"/></svg><b></b></span><span class="st rp" title="Respeto"><svg viewBox="0 0 24 24"><path d="M12 21.500S2 15 2 8.500A5.500 5.500 0 0112 5a5.500 5.500 0 0110 3.500C22 15 12 21.500 12 21.500z"/></svg><b></b></span><span class="plate"></span></header>
@@ -197,6 +203,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <script src="v11/fun.js"></script>
 <script src="v11/npc.js"></script>
 <script src="v11/keep.js"></script>
-<script src="v11/ui.js"></script>
+<script src="v12/ui.js"></script>
 </body>
 </html>
