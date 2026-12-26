@@ -115,6 +115,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .locs{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:9px}.locs button{background:#fff;border-radius:9px;padding:6px 5px 8px;display:grid;justify-items:center;gap:2px;line-height:1.1;align-content:start;box-shadow:inset 0 0 0 2px #17212b33}.locs img{width:100%;max-width:92px;aspect-ratio:1;object-fit:cover;border-radius:7px;background:#cfe6ee}.locs b{font-size:15px}.locs small{font-size:15px;color:#d3222a}.locs i{color:#c4c9c6;font-style:normal}.locs .no img{background:none;filter:brightness(0) opacity(.3)}.locs .no{background:#e4e7dd}.locs .no small{color:#4b5760}
 @media (max-height:520px) and (orientation:landscape){}
 @media (max-aspect-ratio:4/5){#title .bt{bottom:calc(var(--sb) + clamp(48px,7vh,68px))}}
+/* his photo is shown whole, never cropped */
 /* road messages: one slim line in the sky, small choice cards, clear view of the tricycle */
 #note{display:flex;align-items:center;gap:9px;max-width:min(100%,480px);background:#17212be8;border-radius:9px;padding:5px 13px 6px 14px;box-shadow:inset 5px 0 0 var(--nc,#ffd21f);font-size:17px;line-height:1.2;font-weight:600;text-align:left}#note[hidden]{display:none}#note.in{animation:up .2s}#note p{min-width:0}#note b{color:var(--nc,#ffd21f)}#note i{font-style:normal;opacity:.85}#note i::before{content:" "}#note img,#note .rs{width:38px;height:38px;flex:none;border-radius:8px;object-fit:cover;background:#cfe6ee}#note .rs{background:none}#note em{font-style:normal;font-weight:700;white-space:nowrap;margin-left:5px}#note .up{color:#8df0a4}#note .dn{color:#ffab9a;transform:none;filter:none}#note.n-tk{--nc:#ff8a76}#note.n-ok{--nc:#8df0a4}#note.n-no{--nc:#ffab9a}#note.n-lo{--nc:#8df0a4}#note.n-pa,#note.n-me{--nc:#a9d8ff}
 #note:not([hidden])+#pops small{display:none}
@@ -122,6 +123,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (max-aspect-ratio:4/5){#ends{display:none}#lft{top:calc(88px + var(--st));right:calc(144px + var(--sr));flex-wrap:nowrap;gap:6px}#mood,#rsp{flex:1 1 0;min-width:0;padding:5px 8px 8px;font-size:15px;white-space:nowrap}#pos{flex:none}#mid{top:calc(153px + var(--st));gap:5px}#obj{font-size:16px;padding:3px 12px}#note{font-size:16px}#pops{margin-top:0}.pop b{font-size:20px}.pop small{font-size:15px}#spd{left:auto;transform:none;bottom:auto;right:calc(10px + var(--sr));top:calc(88px + var(--st));width:128px;padding:5px 8px 8px;border-radius:8px;display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:0 4px}#spd b{font-size:20px}#spd small{font-size:14px;text-align:left}#spd .lb{display:block;font-size:13px;margin:3px 0 0;text-align:left;grid-column:1/3;line-height:1}#spd .br{grid-column:3;height:6px;margin:0!important;align-self:center;min-width:44px}#btnR{right:calc(84px + var(--sr));bottom:calc(112px + var(--sb));min-height:46px;padding:0 13px;font-size:15px}#lim{width:60px;height:60px;bottom:calc(128px + var(--sb))}}
 @media (max-height:520px) and (orientation:landscape){#mid{top:calc(52px + var(--st));width:min(46vw,440px);gap:4px}#obj{font-size:16px;padding:3px 12px}#note{font-size:15px;padding:4px 11px 5px 13px}#note img,#note .rs{width:32px;height:32px}.pop b{font-size:19px}.pop small{font-size:14px}.sheet{width:min(720px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;padding:10px 12px 10px 82px}.sheet img{width:60px;height:60px}.opts{margin:0}.opts button{min-height:42px;font-size:16px}#lim{left:calc(24px + min(212px,44vw) + var(--sl));margin:0;width:58px;height:58px;font-size:22px}}
 @media (max-width:380px) and (max-aspect-ratio:4/5){#mood,#rsp{font-size:14px}}
+.sheet.rp{padding-left:102px}.sheet.rp img{width:81px;height:100px;object-fit:contain;background:#fff}.sheet.rp .say{min-height:100px}@media (max-aspect-ratio:4/5){.sheet.rp .opts{margin-left:-90px}}
 </style>
 </head>
 <body data-s="title">
@@ -169,16 +171,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div id="enc" hidden></div>
   <div id="pz" hidden><div><h2>Paused</h2><button class="go" id="pR">Keep driving</button><button class="pl" id="pA">Start again</button><button class="pl" id="pM">Leave</button></div></div>
 </section>
-<script src="v9/data.js"></script>
-<script src="v9/atlas.js"></script>
-<script src="v9/net.js"></script>
-<script src="v9/engine.js"></script>
-<script src="v9/audio.js"></script>
-<script src="v9/game.js"></script>
-<script src="v9/manners.js"></script>
-<script src="v9/quest.js"></script>
-<script src="v9/fun.js"></script>
-<script src="v9/npc.js"></script>
-<script src="v9/ui.js"></script>
+<script src="v10/data.js"></script>
+<script src="v10/atlas.js"></script>
+<script src="v10/net.js"></script>
+<script src="v10/engine.js"></script>
+<script src="v10/audio.js"></script>
+<script src="v10/game.js"></script>
+<script src="v10/manners.js"></script>
+<script src="v10/quest.js"></script>
+<script src="v10/fun.js"></script>
+<script src="v10/npc.js"></script>
+<script src="v10/ui.js"></script>
 </body>
 </html>
