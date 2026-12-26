@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <title>Hala Pasada</title>
 <meta name="description" content="Hala Pasada: an educational tricycle game set in the 16 barangays of Kalibo, Aklan.">
+<meta name="theme-color" content="#17212b">
+<meta name="apple-mobile-web-app-title" content="Hala Pasada">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon/favicon-48.png" sizes="48x48">
+<link rel="icon" href="icon/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Bungee&display=swap">
@@ -124,16 +130,25 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (max-height:520px) and (orientation:landscape){#mid{top:calc(52px + var(--st));width:min(46vw,440px);gap:4px}#obj{font-size:16px;padding:3px 12px}#note{font-size:15px;padding:4px 11px 5px 13px}#note img,#note .rs{width:32px;height:32px}.pop b{font-size:19px}.pop small{font-size:14px}.sheet{width:min(720px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;padding:10px 12px 10px 82px}.sheet img{width:60px;height:60px}.opts{margin:0}.opts button{min-height:42px;font-size:16px}#lim{left:calc(24px + min(212px,44vw) + var(--sl));margin:0;width:58px;height:58px;font-size:22px}}
 @media (max-width:380px) and (max-aspect-ratio:4/5){#mood,#rsp{font-size:14px}}
 .sheet.rp{padding-left:102px}.sheet.rp img{width:81px;height:100px;object-fit:contain;background:#fff}.sheet.rp .say{min-height:100px}@media (max-aspect-ratio:4/5){.sheet.rp .opts{margin-left:-90px}}
+/* progress code, Messenger, Home Screen */
+#kt{color:#fff;background:#17212bd9;border-radius:8px;min-height:44px;padding:6px 16px;font-size:17px;line-height:1.2;text-decoration:underline;text-underline-offset:3px}
+#kp{position:fixed;inset:0;z-index:30;background:#17212bcc;display:grid;place-items:center;overflow:auto;padding:calc(14px + var(--st)) 14px calc(14px + var(--sb))}#kp[hidden]{display:none}
+.kc{background:var(--paper);color:var(--ink);border-radius:12px;padding:20px;width:min(400px,100%);display:grid;gap:12px;box-shadow:inset 0 0 0 4px var(--toda)}.kc h2{font-size:24px}.kc p{line-height:1.3}.kc a{text-decoration:none;text-align:center}.kc p:empty{display:none}
+#kmsg{color:#a3241a;font-weight:700}#kin,#kout{width:100%;font:500 16px/1.4 monospace;border:2px solid var(--ink);border-radius:8px;padding:10px;background:#fff;color:var(--ink);resize:none;-webkit-user-select:text;user-select:text}#kout{margin-top:8px}
+.kc dl{display:grid;gap:2px}.kc dt{font-size:15px}.kc dd{font-weight:700;font-size:18px;margin-bottom:6px}.how2{font-size:16px}
+.stp{list-style:decimal;padding-left:22px;display:grid;gap:5px}.stp b{font-weight:700}
+@media (max-height:520px) and (orientation:landscape){.kc{width:min(560px,100%);padding:14px 16px;gap:8px}#kin,#kout{height:62px}#title .bt{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;bottom:calc(var(--sb) + 38px)}#title #load{flex:0 0 auto}#title #kt{flex:none}}
 </style>
 </head>
 <body data-s="title">
 <section id="title" class="scr">
   <div class="logo"><h1><span>Hala</span><span>Pasada!</span></h1><br><p>Sixteen barangays, one tricycle</p></div>
-  <div class="bt"><div id="load"><span id="lmsg">Getting the road ready</span><div id="lb"><i></i></div></div><button id="start" class="go" hidden>Start</button></div>
+  <div class="bt"><div id="load"><span id="lmsg">Getting the road ready</span><div id="lb"><i></i></div></div><button id="start" class="go" hidden>Start</button><button id="kt" hidden></button></div>
 <p class="by">Developed by Antoniño F. Tolentino</p>
 </section>
 <section id="film" class="scr" hidden><video playsinline muted preload="none" src="img/opening.mp4"></video><div class="logo" hidden><h1><span>Hala</span><span>Pasada!</span></h1></div><button class="skip">Skip</button></section>
 <section id="story" class="scr" hidden><div class="bg"></div><div class="box"><span class="who"></span><p class="ak"></p><p class="en"></p><div class="ft"><span>Tap to continue</span><span class="n"></span></div></div></section>
+<div id="kp" hidden></div>
 <section id="wait" class="scr" hidden><p>Starting the engine</p></section>
 <header id="bar" hidden><div class="who"><b></b><small></small></div><span class="st"><svg viewBox="0 0 24 24"><path d="M12 1.800l3.100 6.500 7.100.900-5.200 4.900 1.300 7L12 17.700 5.700 21.100l1.300-7L1.800 9.200l7.100-.9z"/></svg><b></b></span><span class="st rp" title="Respeto"><svg viewBox="0 0 24 24"><path d="M12 21.500S2 15 2 8.500A5.500 5.500 0 0112 5a5.500 5.500 0 0110 3.500C22 15 12 21.500 12 21.500z"/></svg><b></b></span><span class="plate"></span></header>
 <main id="map" class="scr top" hidden></main>
@@ -171,16 +186,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div id="enc" hidden></div>
   <div id="pz" hidden><div><h2>Paused</h2><button class="go" id="pR">Keep driving</button><button class="pl" id="pA">Start again</button><button class="pl" id="pM">Leave</button></div></div>
 </section>
-<script src="v10/data.js"></script>
-<script src="v10/atlas.js"></script>
-<script src="v10/net.js"></script>
-<script src="v10/engine.js"></script>
-<script src="v10/audio.js"></script>
-<script src="v10/game.js"></script>
-<script src="v10/manners.js"></script>
-<script src="v10/quest.js"></script>
-<script src="v10/fun.js"></script>
-<script src="v10/npc.js"></script>
-<script src="v10/ui.js"></script>
+<script src="v11/data.js"></script>
+<script src="v11/atlas.js"></script>
+<script src="v11/net.js"></script>
+<script src="v11/engine.js"></script>
+<script src="v11/audio.js"></script>
+<script src="v11/game.js"></script>
+<script src="v11/manners.js"></script>
+<script src="v11/quest.js"></script>
+<script src="v11/fun.js"></script>
+<script src="v11/npc.js"></script>
+<script src="v11/keep.js"></script>
+<script src="v11/ui.js"></script>
 </body>
 </html>
